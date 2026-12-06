@@ -19,13 +19,13 @@ yologram 어드민 웹. 유저/게시글/뉴스/카테고리 관리 기능을 �
 
 ## 기술 스택
 
-- React 19 + React Router 7 (web과 동일 구성)
+- React 19 + React Router 7 ([web](https://github.com/yologger/yologram-web)과 동일 구성)
 - Vite + TypeScript
 - Ant Design + CSS Modules (테마 컬러: 파란 계열 #1677ff)
 - Jotai (상태 관리), axios + TanStack Query (API 통신)
 - Vitest + Testing Library + MSW (테스트), ESLint + Prettier
 - Yarn Berry (non-zero-install), Node 24
-- API 대상: api (Spring)
+- API 대상: [api](https://github.com/yologger/yologram-api) (Spring)
 
 ## 주요 기능
 
@@ -83,5 +83,6 @@ src/
 ## 배포
 
 - S3 + CloudFront (admin.yologram.link)
+- GitHub Actions(.github/workflows/yologram-admin-web.yaml): master push 시 테스트 후 배포, 결과는 Discord 봇 알림
 - 빌드 결과물(build/)을 S3에 sync
 - index.html은 no-cache, 나머지는 1년 캐시 (Vite 해시 파일명)

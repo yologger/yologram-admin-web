@@ -4,7 +4,7 @@
 
 React 기반 어드민 웹. 유저/카테고리/게시글/뉴스 관리 기능을 반응형(데스크탑 고정 사이드바 + 모바일 토글 Drawer 사이드바)으로 제공 예정 (어드민 로그인·인증 가드 구현, 관리 화면은 준비 중).
 
-> 기술 스택은 README.md, 구현 기능·설계 근거는 루트 docs/done.md, 구현 시 따라야 할 제약·참고는 docs/rules.md 참조.
+> 기술 스택은 README.md, 구현 기능·설계 근거는 루트 레포 [docs/done.md](https://github.com/yologger/yologram/blob/master/docs/done.md), 구현 시 따라야 할 제약·참고는 [docs/rules.md](https://github.com/yologger/yologram/blob/master/docs/rules.md) 참조.
 
 ## 주요 파일
 
@@ -24,14 +24,14 @@ React 기반 어드민 웹. 유저/카테고리/게시글/뉴스 관리 기능�
 
 ## 작업 규칙
 
-- web과 동일 스택·컨벤션 유지 (React 19, antd 6, react-query, jotai, react-router 7)
+- [web](https://github.com/yologger/yologram-web)과 동일 스택·컨벤션 유지 (React 19, antd 6, react-query, jotai, react-router 7)
 - 테마 컬러는 파란 계열 (#1677ff, hover #4096ff, active #0958d9) — web 초록(#08979c)과 서비스별 구분
 - UI 컴포넌트는 Ant Design을 우선 사용하고, 커스텀 필요 시 CSS Modules 사용
 - 반응형은 useIsMobile 훅으로 분기 (breakpoint: 768px, web 동일 훅). 어드민은 모바일에서 하단 탭바 대신 토글 Drawer 사이드바 사용
 - 페이지별 디렉토리로 관리 (pages/users/, pages/posts/ 등 — 기능 구현 시 생성)
 - CSS 파일은 해당 컴포넌트와 같은 디렉토리에 .module.css로 배치
 - 글로벌 스타일만 styles/ 디렉토리에 분리
-- API는 api(Spring)을 호출 (VITE_APP_API_URL)
+- API는 [api](https://github.com/yologger/yologram-api)(Spring)을 호출 (VITE_APP_API_URL)
 
 ## 라우팅
 
@@ -64,5 +64,8 @@ React 기반 어드민 웹. 유저/카테고리/게시글/뉴스 관리 기능�
 ## 배포
 
 - S3 + CloudFront (admin.yologram.link)
+- CI: .github/workflows/yologram-admin-web.yaml — master push 시 테스트 후 배포 (PR은 테스트만, .md 변경은 제외)
 - 빌드 결과물(build/)을 S3에 sync
 - index.html은 no-cache, 나머지는 1년 캐시 (Vite 해시 파일명)
+- 배포 결과는 Discord 봇으로 알림 (Secrets DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID)
+- 인프라(S3·CloudFront)는 [yologger-terraform](https://github.com/yologger/yologger-terraform)에서 관리
